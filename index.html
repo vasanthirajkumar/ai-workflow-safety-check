@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How safe are your AI workflows?</title>
+<meta name="claude:search" content="A short self-assessment with ten questions about how safely a team uses AI in its workflows, such as human review, fact checks and limits on what AI sends. Each answer is Yes, Partly or No, and a live score from 0 to 20 updates with a verdict and the three most important gaps to fix. It works like a scorecard or quiz, with a link to contact the author on LinkedIn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--card:light-dark(#fff,#0c3242);--line:light-dark(#b9dbe6,#1d4a5c);--hot:#ff2e7e;--soft:light-dark(#3d5a66,#9fc3d0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+a{color:var(--hot)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:36px 0 20px}
+header h1{font-size:clamp(32px,5vw,48px);max-width:18ch}
+header p{max-width:62ch;margin:12px 0 0;font-size:17px}
+.by{font-weight:600;margin-top:10px}
+</style>
+<header class="wrap">
+  <h1>How safe are your AI workflows?</h1>
+  <p>Ten questions, about three minutes. Answer for the AI workflows your team runs today: drafting, research, support replies, reports. Your score updates as you go. Nothing you tick is saved or sent anywhere.</p>
+  <p class="by">By Vasanthi Rajkumar · AI quality, delivery &amp; operations · <a href="https://www.linkedin.com/in/vasanthirajkumar">LinkedIn</a></p>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start;padding-bottom:40px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+li p{margin:0 0 10px;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:15px}
+.opts input{width:18px;height:18px;accent-color:var(--hot)}
+.opts label:has(input:checked){border-color:var(--hot);background:light-dark(#ffe3ee,#3a1426)}
+.opts input:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+</style>
+<main class="wrap grid">
+  <ol id="qs"></ol>
+
+<style>
+aside{position:sticky;top:16px;background:var(--ink);color:var(--bg);border-radius:16px;padding:22px}
+@media(max-width:860px){aside{position:static}}
+.score{font-family:"Space Grotesk",sans-serif;font-size:64px;line-height:1}
+.score small{font-size:22px;opacity:.75}
+.bar{height:12px;border-radius:99px;background:color-mix(in srgb,var(--bg) 25%,transparent);margin:14px 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--hot);transition:width .3s}
+.verdict{font-family:"Space Grotesk",sans-serif;font-size:22px;margin:4px 0 6px}
+aside p{margin:6px 0}
+aside ul{padding-left:18px;margin:8px 0}
+aside a{color:var(--hot);font-weight:600}
+.left{opacity:.75;font-size:14px}
+button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;cursor:pointer;margin-top:10px}
+button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+</style>
+  <aside aria-live="polite">
+    <div class="score"><span id="pts">0</span><small> / 20</small></div>
+    <div class="bar"><i id="fill"></i></div>
+    <p class="left" id="left">10 questions left</p>
+    <div class="verdict" id="verdict">Start answering</div>
+    <p id="advice">Your verdict and the gaps to fix first will appear here.</p>
+    <div id="gaps"></div>
+    <p>Want a 15-minute review of your score? <a href="https://www.linkedin.com/in/vasanthirajkumar">Message me on LinkedIn</a>.</p>
+    <button type="button" id="reset">Clear answers</button>
+  </aside>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:22px 0 36px;font-size:14px;color:var(--soft)}
+</style>
+<footer class="wrap">
+  <p>Scoring: Yes = 2, Partly = 1, No = 0. This is a quick self-check based on quality-engineering practice, not an audit or a certification.</p>
+  <p>Vasanthi Rajkumar · <a href="https://www.linkedin.com/in/vasanthirajkumar">linkedin.com/in/vasanthirajkumar</a></p>
+</footer>
+
+<script>
+{
+const Q=[
+ ["Every AI output that reaches a customer is checked by a person first.","Add a human approval step before anything customer-facing goes out."],
+ ["Facts in AI output are re-checked against a source before use.","Add a re-check step: every claim points back to a source someone has opened."],
+ ["You know which tasks AI may do alone, and which need approval.","Write a one-page list: AI does alone / AI drafts, human approves / AI never does."],
+ ["AI drafts carry a confidence level, or mark anything unverified.","Ask the AI to label each finding as confirmed, likely or unverified."],
+ ["There are written rules for what the AI must never do: claims, prices, promises.","Write the 'never' rules down and put them in every prompt and checklist."],
+ ["Mistakes AI made are logged, so the same error isn't repeated.","Keep a simple error log and turn repeat mistakes into new checks."],
+ ["Customer data sent to AI tools is limited to what's needed.","Strip personal data you don't need before it goes into AI tools."],
+ ["There's a daily or volume limit on anything the AI sends out.","Set a daily cap on AI-sent messages so one bad prompt can't reach everyone."],
+ ["One named person owns each AI workflow.","Name one owner per workflow who answers for its output."],
+ ["You re-test a workflow after changing its prompts or tools.","Keep a few test cases and re-run them after every prompt or tool change."]
+];
+const A=[["Yes",2],["Partly",1],["No",0]];
+const qs=document.getElementById('qs');
+qs.innerHTML=Q.map((q,i)=>`<li><p>${i+1}. ${q[0]}</p><div class="opts" role="radiogroup" aria-label="Question ${i+1}">${A.map(([t,v])=>`<label><input type="radio" name="q${i}" id="q${i}-${v}" value="${v}"> ${t}</label>`).join('')}</div></li>`).join('');
+const $=id=>document.getElementById(id);
+function draw(){
+  let pts=0,done=0,gaps=[];
+  Q.forEach((q,i)=>{const c=document.querySelector(`input[name=q${i}]:checked`);if(c){done++;pts+=+c.value;if(+c.value<2)gaps.push([+c.value,i])}});
+  $('pts').textContent=pts;$('fill').style.width=(pts/20*100)+'%';
+  const left=10-done;$('left').textContent=left?`${left} question${left>1?'s':''} left`:'All questions answered';
+  let v='Start answering',a='Your verdict and the gaps to fix first will appear here.';
+  if(done){
+    if(pts>=16&&left===0){v='Safe to scale';a='Strong foundations. Keep the checks running as you add more workflows.'}
+    else if(pts>=10||left>0&&pts>=done*1.4){v=left?'Looking reasonable so far':'Gaps to close';a='The basics are there, but a few gaps could let a wrong answer reach a customer.'}
+    else{v=left?'Some risk so far':'Risky: fix before you grow';a='AI output may be reaching people without enough checks. Fix the top gaps before adding more automation.'}
+  }
+  $('verdict').textContent=v;$('advice').textContent=a;
+  gaps.sort((x,y)=>x[0]-y[0]||x[1]-y[1]);
+  const g=$('gaps');g.textContent='';
+  if(gaps.length){const h=document.createElement('p');h.textContent='Fix first:';h.style.fontWeight='600';const ul=document.createElement('ul');gaps.slice(0,3).forEach(([,i])=>{const li=document.createElement('li');li.textContent=Q[i][1];ul.appendChild(li)});g.append(h,ul)}
+}
+qs.addEventListener('change',draw);
+$('reset').addEventListener('click',()=>{document.querySelectorAll('#qs input').forEach(e=>e.checked=false);draw()});
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({a:[...document.querySelectorAll('#qs input:checked')].map(e=>e.id)}));
+const start=d=>{(d?.a||[]).forEach(id=>{const e=document.getElementById(id);if(e)e.checked=true});draw()};
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
